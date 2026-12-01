@@ -7,28 +7,23 @@ public class CarController : MonoBehaviour
     public float topSpeed = 12f;
     public float acceleration = 30f;
     public float brakeRate = 0.93f;
-
     public float bounceSpeed = 4f;
     public float bounceRate = 0.90f;
+    public float flySpeed = 12f;
+
+    public GameManager gameManager;
 
     float speed = 0f;
-
-    bool accelerating = false;
-    bool braking = false;
-    bool hasAccelerated = false;
-    bool hasBraked = false;
-    bool bouncing = false;
-
+    bool accelerating = false, braking = false;
+    bool hasAccelerated = false, hasBraked = false, bouncing = false;
     Rigidbody2D rb;
 
     void Start()
     {
         Application.targetFrameRate = 60;
-
         rb = GetComponent<Rigidbody2D>();
-
         rb.gravityScale = 0;
-        rb.freezeRotation = true;
+        rb.freezeRotation = false;
         rb.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
     }
 
@@ -36,13 +31,8 @@ public class CarController : MonoBehaviour
     {
         if (Mouse.current != null)
         {
-            if (Mouse.current.leftButton.wasPressedThisFrame &&
-                !hasAccelerated)
-                StartAcceleration();
-
-            if (Mouse.current.rightButton.wasPressedThisFrame &&
-                !hasBraked && hasAccelerated)
-                StartBraking();
+            if (Mouse.current.leftButton.wasPressedThisFrame && !hasAccelerated) StartAcceleration();
+            if (Mouse.current.rightButton.wasPressedThisFrame && !hasBraked && hasAccelerated) StartBraking();
         }
 
         if (Touchscreen.current != null)
@@ -52,12 +42,8 @@ public class CarController : MonoBehaviour
 
             if (touch.press.wasPressedThisFrame)
             {
-                if (pos.x < Screen.width / 2 && !hasAccelerated)
-                    StartAcceleration();
-
-                else if (pos.x >= Screen.width / 2 &&
-                         !hasBraked && hasAccelerated)
-                    StartBraking();
+                if (pos.x < Screen.width / 2 && !hasAccelerated) StartAcceleration();
+                else if (pos.x >= Screen.width / 2 && !hasBraked && hasAccelerated) StartBraking();
             }
         }
     }
@@ -73,41 +59,23 @@ public class CarController : MonoBehaviour
         hasBraked = true;
         accelerating = false;
         braking = true;
+        gameManager.StartBraking();
     }
 
     void FixedUpdate()
     {
+        if (bouncing) return;
+
         if (accelerating)
         {
             speed += acceleration * Time.fixedDeltaTime;
-
-            if (speed >= topSpeed)
-            {
-                speed = topSpeed;
-                accelerating = false;
-            }
+            if (speed >= topSpeed) { speed = topSpeed; accelerating = false; }
         }
 
         if (braking)
         {
             speed *= brakeRate;
-
-            if (speed < 0.1f)
-            {
-                speed = 0;
-                braking = false;
-            }
-        }
-
-        if (bouncing)
-        {
-            speed *= bounceRate;
-
-            if (Mathf.Abs(speed) < 0.1f)
-            {
-                speed = 0;
-                bouncing = false;
-            }
+            if (speed < 0.1f) { speed = 0; braking = false; }
         }
 
         rb.linearVelocity = new Vector2(speed, 0);
@@ -115,16 +83,13 @@ public class CarController : MonoBehaviour
 
     void OnCollisionEnter2D(Collision2D collision)
     {
-        if (collision.gameObject.CompareTag("Car"))
-        {
-            speed = -bounceSpeed;
+        if (!collision.gameObject.CompareTag("Car")) return;
 
-            accelerating = false;
-            braking = false;
-            bouncing = true;
-
-            rb.linearVelocity = new Vector2(-bounceSpeed, 0);
-        }
+        bouncing = true;
+        accelerating = false;
+        braking = false;
+        gameManager.HitCar();
+        rb.linearVelocity = new Vector2(-flySpeed, flySpeed);
+        rb.angularVelocity = 360f;
     }
 }
-
