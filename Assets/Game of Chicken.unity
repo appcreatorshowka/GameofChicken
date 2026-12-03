@@ -866,8 +866,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   playerRb: {fileID: 288133119}
+  carTransform: {fileID: 1320900164}
   gameOverImage: {fileID: 542248940}
   mainCamera: {fileID: 142758686}
+  scoreText: {fileID: 631727878}
   stopSpeed: 0.1
 --- !u!4 &432603816
 Transform:
@@ -1130,7 +1132,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &542248939
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1577,8 +1579,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 000
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 501e635a576049240ad0cb205c54133d, type: 2}
+  m_sharedMaterial: {fileID: 4055509780715622582, guid: 501e635a576049240ad0cb205c54133d, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
