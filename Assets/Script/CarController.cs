@@ -91,4 +91,13 @@ public class CarController : MonoBehaviour
         rb.linearVelocity = new Vector2(-flySpeed, flySpeed); // 衝突時の飛び出し速度を設定
         rb.angularVelocity = 360f; // 衝突時の回転速度を設定
     }
+
+    void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.gameObject.CompareTag("GameOverArea"))
+        {
+            gameManager.ShowImage();
+        }
+    }
+
 }
