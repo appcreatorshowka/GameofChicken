@@ -15,6 +15,7 @@ public class CarController : MonoBehaviour
     bool accelerating = false, braking = false; // 加速中か減速中か
     bool hasAccelerated = false, hasBraked = false, bouncing = false; // 加速済みか減速済みかバウンド中か
     Rigidbody2D rb; // Rigidbody2Dコンポーネントの参照
+    private Animator animator; // Animatorコンポーネントの参照
 
     void Start()
     {
@@ -23,6 +24,12 @@ public class CarController : MonoBehaviour
         rb.gravityScale = 0; // 重力を無効化
         rb.freezeRotation = false; // 回転を有効化
         rb.collisionDetectionMode = CollisionDetectionMode2D.Continuous; // 衝突検出モードを連続に設定
+    }
+
+    void Awake()
+    {
+        animator = GetComponent<Animator>();
+        animator.enabled = false;
     }
 
     void Update()
@@ -49,8 +56,10 @@ public class CarController : MonoBehaviour
 
     void StartAcceleration()
     {
-        hasAccelerated = true; // 加速済みに設定
-        accelerating = true; // 加速中に設定
+        hasAccelerated = true;
+        accelerating = true;
+
+        animator.enabled = true; // アニメーション開始
     }
 
     void StartBraking()

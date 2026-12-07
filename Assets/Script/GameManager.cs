@@ -2,6 +2,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
@@ -99,5 +100,10 @@ public class GameManager : MonoBehaviour
             image4.gameObject.SetActive(true);
 
         Time.timeScale = 0f;
+    }
+    public void ReturnToGame()
+    {
+        Time.timeScale = 1f; // ゲームを再開するために時間のスケールを元に戻す
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name); // 現在のシーンを再読み込みしてゲームをリセット
     }
 }

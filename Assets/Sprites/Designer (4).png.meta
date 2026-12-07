@@ -47,11 +47,11 @@ TextureImporter:
   lightmap: 0
   compressionQuality: 50
   spriteMode: 2
-  spriteExtrude: 1
-  spriteMeshType: 1
+  spriteExtrude: 0
+  spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 30
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -142,10 +142,10 @@ TextureImporter:
       name: Designer (4)_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 836
-        width: 418
-        height: 418
+        x: 10
+        y: 848
+        width: 390
+        height: 390
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -164,10 +164,10 @@ TextureImporter:
       name: Designer (4)_1
       rect:
         serializedVersion: 2
-        x: 418
-        y: 836
-        width: 418
-        height: 418
+        x: 434
+        y: 846
+        width: 390
+        height: 390
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -186,10 +186,10 @@ TextureImporter:
       name: Designer (4)_2
       rect:
         serializedVersion: 2
-        x: 836
-        y: 836
-        width: 418
-        height: 418
+        x: 850
+        y: 849
+        width: 385
+        height: 389
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -208,10 +208,10 @@ TextureImporter:
       name: Designer (4)_3
       rect:
         serializedVersion: 2
-        x: 0
-        y: 418
-        width: 418
-        height: 418
+        x: 10
+        y: 428
+        width: 390
+        height: 390
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -230,10 +230,10 @@ TextureImporter:
       name: Designer (4)_4
       rect:
         serializedVersion: 2
-        x: 418
-        y: 418
-        width: 418
-        height: 418
+        x: 434
+        y: 428
+        width: 390
+        height: 390
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -252,13 +252,13 @@ TextureImporter:
       name: Designer (4)_5
       rect:
         serializedVersion: 2
-        x: 836
-        y: 418
-        width: 418
-        height: 418
+        x: 861
+        y: 428
+        width: 385
+        height: 390
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
+      border: {x: 2, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
@@ -274,10 +274,10 @@ TextureImporter:
       name: Designer (4)_6
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 418
-        height: 418
+        x: 10
+        y: 10
+        width: 390
+        height: 390
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -296,10 +296,10 @@ TextureImporter:
       name: Designer (4)_7
       rect:
         serializedVersion: 2
-        x: 418
-        y: 0
-        width: 418
-        height: 418
+        x: 434
+        y: 10
+        width: 390
+        height: 390
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -318,10 +318,10 @@ TextureImporter:
       name: Designer (4)_8
       rect:
         serializedVersion: 2
-        x: 836
-        y: 0
-        width: 418
-        height: 418
+        x: 848
+        y: 10
+        width: 400
+        height: 400
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
